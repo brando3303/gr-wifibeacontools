@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BeaconDisplay</title>
+  <style>
+    body {
+      margin: 1rem;
+      font-family: sans-serif;
+    }
+    .wrap { max-width: 1000px; margin: 0 auto; }
+    h1 { margin: 0 0 0.75rem 0; font-size: 1.1rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 0.45rem 0.5rem; border: 1px solid #ccc; }
+    th { font-weight: 600; }
+    .empty { margin: 0.5rem 0; color: #555; }
+    @media (max-width: 680px) {
+      th:nth-child(3), td:nth-child(3), th:nth-child(4), td:nth-child(4) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section>
+      <h1>Wi-Fi Beacon Viewer</h1>
+      <div id="empty" class="empty">No Beacon frames received yet.</div>
+      <table id="table" hidden>
+        <thead>
+          <tr><th>SSID</th><th>Address 1</th><th>Address 2</th><th>Address 3</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </main>
+  <script>
+    const rowsEl = document.getElementById('rows');
+    const tableEl = document.getElementById('table');
+    const emptyEl = document.getElementById('empty');
+
+    function esc(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function refresh() {
+      try {
+        const res = await fetch('/api/beacons', { cache: 'no-store' });
+        const data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) {
+          tableEl.hidden = true;
+          emptyEl.hidden = false;
+          rowsEl.innerHTML = '';
+          return;
+        }
+        rowsEl.innerHTML = data.map((row) => `<tr>
+          <td>${esc(row.ssid || '')}</td>
+          <td>${esc(row.address1 || '')}</td>
+          <td>${esc(row.address2 || '')}</td>
+          <td>${esc(row.address3 || '')}</td>
+        </tr>`).join('');
+        emptyEl.hidden = true;
+        tableEl.hidden = false;
+      } catch (_err) {}
+    }
+
+    refresh();
+    setInterval(refresh, 1000);
+  </script>
+</body>
+</html>

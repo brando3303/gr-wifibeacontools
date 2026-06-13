@@ -1,0 +1,153 @@
+options:
+  parameters:
+    author: brandon
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: FrameGeneratorTest
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: FrameGeneratorTest
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '32000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [184, 12]
+    rotation: 0
+    state: enabled
+- name: ieee802_11_parse_mac_0
+  id: ieee802_11_parse_mac
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'True'
+    log: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [952, 144.0]
+    rotation: 0
+    state: enabled
+- name: ieee802_11_parse_mac_0_0
+  id: ieee802_11_parse_mac
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'True'
+    log: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [992, 280.0]
+    rotation: 0
+    state: enabled
+- name: wifiBeaconTools_BeaconDisplay_0
+  id: wifiBeaconTools_BeaconDisplay
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    host: '''127.0.0.1'''
+    max_rows: '100'
+    port: '8765'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1328, 224.0]
+    rotation: 0
+    state: enabled
+- name: wifiBeaconTools_BeaconFramePulse_0
+  id: wifiBeaconTools_BeaconFramePulse
+  parameters:
+    affinity: ''
+    alias: ''
+    bssidMac: '''02:11:22:33:44:55'''
+    channel: '6'
+    comment: ''
+    destMac: '''ff:ff:ff:ff:ff:ff'''
+    intervalMs: '102.4'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    srcMac: '''02:11:22:33:44:55'''
+    ssid: '''test'''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [520, 88.0]
+    rotation: 0
+    state: enabled
+- name: wifiBeaconTools_GenerateFramePulse_0
+  id: wifiBeaconTools_GenerateFramePulse
+  parameters:
+    affinity: ''
+    alias: ''
+    bssidMac: '"02:11:22:33:44:55"'
+    channel: '6'
+    comment: ''
+    dataEthertype: '2048'
+    dataPayload: '"hello"'
+    dataProtected: 'False'
+    dataSubtype: '0'
+    destMac: '"ff:ff:ff:ff:ff:ff"'
+    frameType: '"data"'
+    intervalMs: '102.4'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    srcMac: '"02:11:22:33:44:55"'
+    ssid: '"test"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [408, 260.0]
+    rotation: 0
+    state: enabled
+
+connections:
+- [ieee802_11_parse_mac_0, out, wifiBeaconTools_BeaconDisplay_0, in]
+- [wifiBeaconTools_BeaconFramePulse_0, phy_out, ieee802_11_parse_mac_0, in]
+- [wifiBeaconTools_GenerateFramePulse_0, phy_out, ieee802_11_parse_mac_0_0, in]
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.9.2

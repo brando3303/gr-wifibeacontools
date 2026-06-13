@@ -1,0 +1,37 @@
+id: wifiBeaconTools_BeaconDisplay
+label: BeaconDisplay
+category: '[wifiBeaconTools]'
+
+templates:
+  imports: from gnuradio import wifiBeaconTools
+  make: |- 
+    wifiBeaconTools.BeaconDisplay(
+        host=${host},
+        port=${port},
+        max_rows=${max_rows}
+    )
+
+parameters:
+- id: host
+  label: Bind Host
+  dtype: string
+  default: "'127.0.0.1'"
+
+- id: port
+  label: Bind Port
+  dtype: int
+  default: 8765
+
+- id: max_rows
+  label: Max Display Rows
+  dtype: int
+  default: 100
+
+inputs:
+- label: in
+  domain: message
+  optional: false
+
+outputs:
+
+file_format: 1

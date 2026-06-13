@@ -1,0 +1,55 @@
+id: wifiBeaconTools_BeaconFramePulse
+label: BeaconFramePulse
+category: '[wifiBeaconTools]'
+
+templates:
+  imports: from gnuradio import wifiBeaconTools
+  make: |-
+    wifiBeaconTools.BeaconFramePulse(
+        intervalMs=${intervalMs},
+        destMac=${destMac},
+        srcMac=${srcMac},
+        bssidMac=${bssidMac},
+        ssid=${ssid},
+        channel=${channel}
+    )
+
+parameters:
+- id: intervalMs
+  label: Beacon Interval (ms)
+  dtype: float
+  default: 102.4
+
+- id: destMac
+  label: Destination MAC
+  dtype: string
+  default: "'ff:ff:ff:ff:ff:ff'"
+
+- id: srcMac
+  label: Source MAC
+  dtype: string
+  default: "'02:11:22:33:44:55'"
+
+- id: bssidMac
+  label: BSSID MAC
+  dtype: string
+  default: "'02:11:22:33:44:55'"
+
+- id: ssid
+  label: SSID
+  dtype: string
+  default: "'test'"
+
+- id: channel
+  label: Wi-Fi Channel
+  dtype: int
+  default: 6
+
+inputs: []
+
+outputs:
+- label: phy_out
+  domain: message
+  optional: false
+
+file_format: 1

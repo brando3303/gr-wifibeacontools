@@ -1,0 +1,108 @@
+id: wifiBeaconTools_GenerateFramePulse
+label: GenerateFramePulse
+category: '[wifiBeaconTools]'
+
+templates:
+  imports: from gnuradio import wifiBeaconTools
+  make: |-
+    wifiBeaconTools.GenerateFramePulse(
+      intervalMs=${intervalMs},
+      destMac=${destMac},
+      srcMac=${srcMac},
+      bssidMac=${bssidMac},
+      ssid=${ssid},
+      channel=${channel},
+      frameType=${frameType},
+      dataPayload=${dataPayload},
+      dataSubtype=${dataSubtype},
+      dataProtected=${dataProtected},
+      dataEthertype=${dataEthertype}
+    )
+
+#  Make one 'parameters' list entry for every parameter you want settable from the GUI.
+#     Keys include:
+#     * id (makes the value accessible as keyname, e.g. in the make entry)
+#     * label (label shown in the GUI)
+#     * dtype (e.g. int, float, complex, byte, short, xxx_vector, ...)
+#     * default
+parameters:
+- id: intervalMs
+  label: Interval (ms)
+  dtype: real
+  default: 102.4
+
+- id: destMac
+  label: Destination MAC
+  dtype: string
+  default: '"ff:ff:ff:ff:ff:ff"'
+
+- id: srcMac
+  label: Source MAC
+  dtype: string
+  default: '"02:11:22:33:44:55"'
+
+- id: bssidMac
+  label: BSSID MAC
+  dtype: string
+  default: '"02:11:22:33:44:55"'
+
+- id: ssid
+  label: SSID
+  dtype: string
+  default: '"test"'
+
+- id: channel
+  label: Channel
+  dtype: int
+  default: 6
+
+- id: frameType
+  label: Frame Type
+  dtype: enum
+  default: '"beacon"'
+  options: ['"beacon"', '"data"']
+  option_labels: [Beacon, Data]
+
+- id: dataPayload
+  label: Data Payload
+  dtype: string
+  default: '"hello"'
+
+- id: dataSubtype
+  label: Data Subtype
+  dtype: int
+  default: 0
+
+- id: dataProtected
+  label: Protected Bit
+  dtype: enum
+  default: 'False'
+  options: ['False', 'True']
+  option_labels: [No, Yes]
+
+- id: dataEthertype
+  label: LLC/SNAP EtherType
+  dtype: int
+  default: 2048
+
+#  Make one 'inputs' list entry per input and one 'outputs' list entry per output.
+#  Keys include:
+#      * label (an identifier for the GUI)
+#      * domain (optional - stream or message. Default is stream)
+#      * dtype (e.g. int, float, complex, byte, short, xxx_vector, ...)
+#      * vlen (optional - data stream vector length. Default is 1)
+#      * optional (optional - set to 1 for optional inputs. Default is 0)
+inputs:
+#- label: ...
+#  domain: ...
+#  dtype: ...
+#  vlen: ...
+#  optional: ...
+
+outputs:
+- label: phy_out
+  domain: message
+
+#  'file_format' specifies the version of the GRC yml format used in the file
+#  and should usually not be changed.
+file_format: 1
